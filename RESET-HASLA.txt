@@ -1,0 +1,35 @@
+Formularz danych logowania jest w zakladce Administracja, w rozwijanej sekcji.
+
+ZMIANA I ODZYSKIWANIE DANYCH PANELU — 0.1.0
+
+W WWW otworz Dane logowania do panelu. Podaj obecne haslo, nowy login,
+nowe haslo i jego potwierdzenie. Login: 1-32 litery ASCII, cyfry, kropki,
+podkreslenia lub myslniki. Nowe haslo: 8-64 drukowalne znaki ASCII.
+Po zapisie odswiez strone i zaloguj sie nowymi danymi. Przegladarka moze
+ponownie pokazac okno uwierzytelnienia, poniewaz ma zapamietane stare dane.
+Zmiana dotyczy TYLKO panelu; nie zmienia RTSP, Wi-Fi ani hasla roota.
+
+RESET Z KONSOLI
+Zaloguj sie jako root przez UART. Jesli Telnet jest wlaczony i znasz haslo
+roota, te sama komende mozna wykonac przez Telnet w zaufanej sieci LAN.
+
+sh /mnt/mtd/local-panel/control.sh reset-panel-credentials --confirm
+
+Polecenie przywraca poczatkowe dane panelu i uruchamia ponownie jego serwer.
+Nie resetuje calej kamery, Wi-Fi, RTSP ani blokady chmury. Nie wymaga
+przytrzymywania fizycznego RESET. Nie ma dostepnego bez logowania resetu WWW.
+Root ma pelne uprawnienia; to odzyskiwanie dla wlasciciela urzadzenia,
+a nie sposob obejscia zabezpieczen bez dostepu administracyjnego.
+
+CO ZNACZY POCZATKOWE
+Przy pierwszym uruchomieniu tej wersji serwer zachowuje obecny plik auth
+jako auth.factory, jesli taka kopia jeszcze nie istnieje. Zmiany hasla
+nie nadpisuja tej kopii. Zwykle sa to admin i PIN konkretnej kamery,
+ale w instalacjach przygotowanych prepare_private.py sa to dane wybrane
+przez wlasciciela podczas przygotowania prywatnej instalacji.
+To NIE jest uniwersalne haslo fabryczne wspolne dla wszystkich kamer.
+
+Pliki auth, auth.factory i ewentualny auth.next zawieraja sekrety.
+Pozostaja na urzadzeniu z prawami 600 i nie naleza do publicznych paczek.
+Aktualizacje kodu pozostawiaja je bez zmian. Zachowaj wlasny bezpieczny
+zapis danych poczatkowych; Base64 nie jest szyfrowaniem.
