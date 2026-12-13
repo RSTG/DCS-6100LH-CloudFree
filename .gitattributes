@@ -1,0 +1,10 @@
+# Shell scripts and files copied to the camera must keep LF line endings.
+*.sh text eol=lf
+*.S text eol=lf
+VERSION text eol=lf
+
+# Binaries and archives.
+panel binary
+*.tar.gz binary
+*.bin binary
+*.png binary
